@@ -1,5 +1,3 @@
-const WHATSAPP_NUMBER = "233244000000";
-
 function buildMessage(form) {
   const lines = [form.dataset.whatsappIntro];
   for (const field of form.querySelectorAll(".form-field")) {
