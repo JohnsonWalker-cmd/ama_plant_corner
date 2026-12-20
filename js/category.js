@@ -36,16 +36,19 @@ function createItemCard(item) {
   return card;
 }
 
+function setCategoryTitle(title) {
+  document.title = `${title} | Ama's Plant Corner`;
+  document.querySelector("#category-title").textContent = title;
+}
+
 function renderCategory(category) {
-  document.title = `${category.title} | Ama's Plant Corner`;
-  document.querySelector("#category-title").textContent = category.title;
+  setCategoryTitle(category.title);
   document.querySelector("#category-intro").textContent = category.intro;
   document.querySelector(".products").append(...category.items.map(createItemCard));
 }
 
 function renderNotFound() {
-  document.title = "Category not found | Ama's Plant Corner";
-  document.querySelector("#category-title").textContent = "Category not found";
+  setCategoryTitle("Category not found");
   const intro = document.querySelector("#category-intro");
   intro.textContent = "We couldn't find that category. ";
   const back = createElement("a", "", "See everything we sell");
